@@ -128,16 +128,21 @@ if ( ! function_exists( 'ndt4_posted_on' ) ) :
 	 */
 	function ndt4_posted_on(): void {
 		$time_string = '<time class="entry-date published updated" datetime="%1$s">%2$s</time>';
+		$updated     = '';
 		if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
-			$time_string = '<time class="entry-date published" datetime="%1$s">%2$s</time><span class="visually-hidden"> | Updated:<time class="updated" datetime="%3$s">%4$s</time></span>';
+			$time_string = '<time class="entry-date published" datetime="%1$s">%2$s</time>';
+			$updated     = sprintf(
+				'<span class="visually-hidden"> | %1$s <time class="updated" datetime="%2$s">%3$s</time></span>',
+				esc_html__( 'Updated:', 'ndt4' ),
+				esc_attr( get_the_modified_date( DATE_W3C ) ),
+				esc_html( get_the_modified_date() )
+			);
 		}
 
 		$time_string = sprintf(
 			$time_string,
 			esc_attr( get_the_date( DATE_W3C ) ),
-			esc_html( get_the_date() ),
-			esc_attr( get_the_modified_date( DATE_W3C ) ),
-			esc_html( get_the_modified_date() )
+			esc_html( get_the_date() )
 		);
 
 		$posted_on = sprintf(
@@ -146,7 +151,7 @@ if ( ! function_exists( 'ndt4_posted_on' ) ) :
 			'<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . $time_string . '</a>'
 		);
 
-		echo '<span class="posted-on meta-item publish-info">' . $posted_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="posted-on meta-item publish-info">' . $posted_on . $updated . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 endif;
 
