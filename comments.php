@@ -33,7 +33,11 @@ if ( post_password_required() ) {
 			?>
 		</h2>
 
-		<?php the_comments_navigation(); ?>
+		<?php
+		the_comments_navigation( [
+			'aria_label' => __( 'Comments, top', 'ndt4' ),
+		] );
+		?>
 
 		<ol class="comment-list">
 			<?php
@@ -45,7 +49,9 @@ if ( post_password_required() ) {
 		</ol>
 
 		<?php
-		the_comments_navigation();
+		the_comments_navigation( [
+			'aria_label' => __( 'Comments, bottom', 'ndt4' ),
+		] );
 
 		if ( ! comments_open() ) :
 			?>
