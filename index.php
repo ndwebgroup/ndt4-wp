@@ -38,7 +38,7 @@ get_header();
 				<div class="card card--news">
 					<?php if ( has_post_thumbnail() ) : ?>
 						<figure class="entry-thumbnail card-image entry-image">
-							<a href="<?php the_permalink(); ?>">
+							<a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 								<?php the_post_thumbnail( 'ndt4-list-thumb' ); ?>
 							</a>
 						</figure>
