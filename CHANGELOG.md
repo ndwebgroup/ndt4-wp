@@ -15,6 +15,7 @@
 - FIX: Site names of 40 characters or fewer that contain `&`, an apostrophe, quotes or accented letters keep the full-size header title; the 40-character check that switches to Conductor's smaller `site-title--long` size now counts the characters visitors see, as Conductor does
 - FIX: A page title that is one long word ("Telecommunications", or a long search term) no longer widens the page past a phone's screen; it breaks inside the word when it can't fit
 - FIX: With the top navigation, "Skip to navigation" on a narrow screen, where the navigation is hidden behind the menu button, moves focus to the menu button instead of leaving it where it was
+- FIX: When comments run over more than one page, the two comment navigation landmarks before and after the list have different names ("Comments, top" and "Comments, bottom"), so screen reader users can tell them apart
 - CHANGE: Off-site links no longer open in a new tab
 - CHANGE: Share links no longer open in a new tab when Conductor's `ndt.js` doesn't load
 - DEPRECATE: `ndt4_posted_by()`, `ndt4_post_thumbnail()`, `ndt4_has_parent()` and `ndt4_get_child_pages()`, which the theme no longer uses, and `ndt4_sanitize_header_bg()` and `ndt4_sanitize_mark_position()`, sanitizers for Customizer settings that were never registered. They still work but log a deprecation notice, and will be removed in a later release
