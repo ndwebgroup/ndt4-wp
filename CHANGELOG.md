@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- REMOVE: The inline `ndt4Data` JavaScript global (it only held `navStyle`) that every front-end page printed; nothing in the theme or Conductor's `ndt.js` read it. A child theme or plugin that read `ndt4Data.navStyle` should read the `nav-top--true` / `nav-top--false` body class or call `ndt4_get_navigation_style()` in PHP instead
+
 ## [1.0.6] 2026-12-21
 
 - FIX: Clicking an in-page link jumps to the target instead of smooth scrolling when the visitor asks for reduced motion
