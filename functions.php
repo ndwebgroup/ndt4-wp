@@ -235,11 +235,6 @@ function ndt4_scripts(): void {
 		true
 	);
 
-	// Localize script with theme data
-	wp_localize_script( 'ndt4-theme', 'ndt4Data', [
-		'navStyle' => ndt4_get_navigation_style(),
-	] );
-
 	// Comment reply script
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
