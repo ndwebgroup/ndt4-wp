@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.6] 2026-12-21
+
 - FIX: Clicking an in-page link jumps to the target instead of smooth scrolling when the visitor asks for reduced motion
 - FIX: Links in page content are underlined again; links outside `<main>` are not
 - FIX: Card Grid and Contact Block patterns no longer set a white background, so newly inserted patterns follow the page background in dark mode
