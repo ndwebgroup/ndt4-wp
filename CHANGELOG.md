@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - REMOVE: The inline `ndt4Data` JavaScript global (it only held `navStyle`) that every front-end page printed; nothing in the theme or Conductor's `ndt.js` read it. A child theme or plugin that read `ndt4Data.navStyle` should read the `nav-top--true` / `nav-top--false` body class or call `ndt4_get_navigation_style()` in PHP instead
+- REMOVE: `ndt4_posted_by()`, `ndt4_post_thumbnail()`, `ndt4_has_parent()`, `ndt4_get_child_pages()`, `ndt4_sanitize_header_bg()` and `ndt4_sanitize_mark_position()`, deprecated in 1.0.6. A child theme that still calls one will get a fatal error; copy the function from 1.0.6's `inc/deprecated.php` into the child theme, without its `_deprecated_function()` line, before updating
 
 ## [1.0.6] 2026-12-21
 
