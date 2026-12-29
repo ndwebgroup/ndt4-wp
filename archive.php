@@ -35,6 +35,7 @@ get_header();
 		<?php
 		while ( have_posts() ) :
 			the_post();
+			$plain_title = ndt4_plain_title();
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry' ); ?>>
 				<header class="entry-header">
@@ -57,7 +58,10 @@ get_header();
 				</div>
 
 				<footer class="entry-footer">
-					<a href="<?php the_permalink(); ?>" class="read-more"><?php esc_html_e( 'Read more', 'ndt4' ); ?></a>
+					<a href="<?php the_permalink(); ?>" class="read-more"><?php esc_html_e( 'Read more', 'ndt4' ); ?><?php if ( '' !== $plain_title ) : ?><span class="visually-hidden"> <?php
+						/* translators: %s: post title. Follows "Read more", for screen readers only. */
+						printf( esc_html__( 'about %s', 'ndt4' ), esc_html( $plain_title ) );
+					?></span><?php endif; ?></a>
 				</footer>
 			</article>
 			<?php
