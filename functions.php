@@ -276,17 +276,11 @@ function ndt4_block_editor_assets(): void {
 		return;
 	}
 
-	$asset_file = get_template_directory() . '/assets/js/editor-sidebar.asset.php';
-	$deps       = file_exists( $asset_file ) ? require $asset_file : [ 'dependencies' => [], 'version' => NDT4_VERSION ];
-
 	wp_enqueue_script(
 		'ndt4-editor-sidebar',
 		get_template_directory_uri() . '/assets/js/editor-sidebar.js',
-		array_merge(
-			[ 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n' ],
-			$deps['dependencies'] ?? []
-		),
-		$deps['version'] ?? NDT4_VERSION,
+		[ 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n' ],
+		NDT4_VERSION,
 		true
 	);
 }
