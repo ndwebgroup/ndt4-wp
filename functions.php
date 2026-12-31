@@ -24,6 +24,7 @@ define( 'NDT4_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 function ndt4_setup(): void {
 	// Add theme support
 	add_theme_support( 'title-tag' );
+	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', [
 		'search-form',
