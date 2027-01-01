@@ -40,3 +40,13 @@ $update_checker = PucFactory::buildUpdateChecker(
 // Set the branch that contains the stable release.
 // The library will check GitHub releases/tags first, then fall back to this branch.
 $update_checker->setBranch( 'main' );
+
+// WordPress matches the auto-update setting against the theme's folder name, and
+// the checker would otherwise name the update after its own slug.
+$update_checker->addFilter(
+	'pre_inject_update',
+	static function ( $update ) {
+		$update->slug = basename( get_template_directory() );
+		return $update;
+	}
+);
