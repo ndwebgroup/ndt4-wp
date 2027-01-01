@@ -15,8 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Only load on admin pages to avoid unnecessary overhead on frontend.
-if ( ! is_admin() ) {
+// Skip front-end requests to avoid unnecessary overhead. WP-Cron and WP-CLI also
+// check for and install updates, so they need the checker as well as the admin.
+if ( ! is_admin() && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	return;
 }
 
