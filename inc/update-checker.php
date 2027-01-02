@@ -15,8 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Only load on admin pages to avoid unnecessary overhead on frontend.
-if ( ! is_admin() ) {
+// Skip front-end requests to avoid unnecessary overhead. WP-Cron and WP-CLI also
+// check for and install updates, so they need the checker as well as the admin.
+if ( ! is_admin() && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	return;
 }
 
@@ -39,3 +40,13 @@ $update_checker = PucFactory::buildUpdateChecker(
 // Set the branch that contains the stable release.
 // The library will check GitHub releases/tags first, then fall back to this branch.
 $update_checker->setBranch( 'main' );
+
+// WordPress matches the auto-update setting against the theme's folder name, and
+// the checker would otherwise name the update after its own slug.
+$update_checker->addFilter(
+	'pre_inject_update',
+	static function ( $update ) {
+		$update->slug = basename( get_template_directory() );
+		return $update;
+	}
+);

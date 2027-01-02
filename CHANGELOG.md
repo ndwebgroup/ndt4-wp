@@ -4,6 +4,7 @@
 
 - NEW: By default every page now advertises the site's posts feed and comments feed, so browsers and feed readers can find them
 - FIX: Each "Read more" link in archive post lists (category, tag, author and date archives) now has the post title in its screen reader name, so the links can be told apart; nothing changes visually
+- FIX: WordPress cron and WP-CLI now see theme updates, not only wp-admin, so auto-updates switched on for the theme install releases by themselves and `wp theme update` works. Sites on 1.0.6 or older need to install the release with this fix from wp-admin; automatic updates work from the release after it
 - REMOVE: The inline `ndt4Data` JavaScript global (it only held `navStyle`) that every front-end page printed; nothing in the theme or Conductor's `ndt.js` read it. A child theme or plugin that read `ndt4Data.navStyle` should read the `nav-top--true` / `nav-top--false` body class or call `ndt4_get_navigation_style()` in PHP instead
 - REMOVE: `ndt4_posted_by()`, `ndt4_post_thumbnail()`, `ndt4_has_parent()`, `ndt4_get_child_pages()`, `ndt4_sanitize_header_bg()` and `ndt4_sanitize_mark_position()`, deprecated in 1.0.6. A child theme that still calls one will get a fatal error; copy the function from 1.0.6's `inc/deprecated.php` into the child theme, without its `_deprecated_function()` line, before updating
 
