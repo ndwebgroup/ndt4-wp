@@ -549,7 +549,7 @@ class NDT4_Subnav_Walker extends Walker_Page {
 		$aria = ( $page->ID === $current_page ) ? ' aria-current="page"' : '';
 
 		$output .= '<a href="' . esc_url( get_permalink( $page->ID ) ) . '"' . $aria . '>';
-		$output .= esc_html( apply_filters( 'the_title', $page->post_title, $page->ID ) );
+		$output .= esc_html( wp_kses( apply_filters( 'the_title', $page->post_title, $page->ID ), [] ) );
 		$output .= '</a>';
 	}
 }

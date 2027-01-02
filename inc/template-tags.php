@@ -254,7 +254,7 @@ if ( ! function_exists( 'ndt4_breadcrumbs' ) ) :
 			foreach ( $ancestors as $ancestor ) {
 				echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
 				echo '<a itemprop="item" href="' . esc_url( get_permalink( $ancestor ) ) . '">';
-				echo '<span itemprop="name">' . esc_html( get_the_title( $ancestor ) ) . '</span>';
+				echo '<span itemprop="name">' . esc_html( wp_kses( get_the_title( $ancestor ), [] ) ) . '</span>';
 				echo '</a>';
 				echo '<meta itemprop="position" content="' . esc_attr( $position ) . '" />';
 				echo '</li>';
@@ -262,7 +262,7 @@ if ( ! function_exists( 'ndt4_breadcrumbs' ) ) :
 			}
 
 			echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="current">';
-			echo '<span itemprop="name">' . esc_html( get_the_title() ) . '</span>';
+			echo '<span itemprop="name">' . esc_html( wp_kses( get_the_title(), [] ) ) . '</span>';
 			echo '<meta itemprop="position" content="' . esc_attr( $position ) . '" />';
 			echo '</li>';
 
@@ -281,7 +281,7 @@ if ( ! function_exists( 'ndt4_breadcrumbs' ) ) :
 			}
 
 			echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="current">';
-			echo '<span itemprop="name">' . esc_html( get_the_title() ) . '</span>';
+			echo '<span itemprop="name">' . esc_html( wp_kses( get_the_title(), [] ) ) . '</span>';
 			echo '<meta itemprop="position" content="' . esc_attr( $position ) . '" />';
 			echo '</li>';
 

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- FIX: A page or post title with HTML in it (such as `<em>` around a book title) no longer shows the tags as text in the breadcrumbs or in the section menu beside pages with top navigation; those two now show the title as plain text
 - NEW: By default every page now advertises the site's posts feed and comments feed, so browsers and feed readers can find them
 - FIX: Each "Read more" link in archive post lists (category, tag, author and date archives) now has the post title in its screen reader name, so the links can be told apart; nothing changes visually
 - FIX: WordPress cron and WP-CLI now see theme updates, not only wp-admin, so auto-updates switched on for the theme install releases by themselves and `wp theme update` works. Sites on 1.0.6 or older need to install the release with this fix from wp-admin; automatic updates work from the release after it
