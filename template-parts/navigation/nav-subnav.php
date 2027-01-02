@@ -23,7 +23,7 @@ if ( ! ndt4_page_has_children( $section_id ) ) {
 	return;
 }
 
-$section_title = get_the_title( $section_id );
+$section_title = wp_kses( get_the_title( $section_id ), [] );
 ?>
 
 <nav id="nav" class="nav-site nav-section mbe-3" aria-label="<?php echo esc_attr( $section_title ); ?> <?php esc_attr_e( 'section navigation', 'ndt4' ); ?>">
